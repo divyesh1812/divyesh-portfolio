@@ -53,7 +53,7 @@ export default function ThreeBackground() {
     }
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x050507, 1);
+    renderer.setClearColor(0x050507, 0);
     container.appendChild(renderer.domElement);
 
     const disposableGeometries = [];

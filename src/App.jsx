@@ -1,5 +1,5 @@
 import ThreeBackground from './components/ThreeBackground';
-import PersistentPortrait from './components/PersistentPortrait';
+import ScrollFrameBackground from './components/ScrollFrameBackground';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,7 +13,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <ThreeBackground />
-      <PersistentPortrait />
+      <ScrollFrameBackground />
       <div className="ambient-vignette" aria-hidden="true" />
       <Navbar />
       <main className="main-content">

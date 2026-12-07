@@ -103,8 +103,42 @@ button {
 .three-bg-canvas {
   position: fixed;
   inset: 0;
-  z-index: -3;
+  z-index: -1;
   pointer-events: none;
+}
+
+.scroll-frame-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 68% 42%, rgba(104, 0, 18, 0.38), transparent 58%),
+    #050507;
+}
+
+.scroll-frame-background::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 7, 0.52) 0%,
+    rgba(5, 5, 7, 0.3) 38%,
+    transparent 68%
+  );
+}
+
+.scroll-frame-background__canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-frame-background--ready .scroll-frame-background__canvas {
+  opacity: 1;
 }
 
 /* Full screen portrait */

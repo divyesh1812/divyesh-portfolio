@@ -1,4 +1,4 @@
-import { Award, Code } from 'lucide-react'
+import { Award, Code, ExternalLink } from 'lucide-react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function Experience() {
@@ -48,11 +48,37 @@ export default function Experience() {
             </div>
 
             <div className="cert-item">
-              <h4>No certifications listed</h4>
-              <p>
-                No verified certification details have been included in this
-                portfolio.
-              </p>
+              <div className="cert-title-row">
+                <Award size={19} aria-hidden="true" />
+                <h4>Ideathon – Certificate of Participation</h4>
+              </div>
+
+              <ul className="cert-details">
+                <li>
+                  Received a Certificate of Participation for participating in
+                  a college Ideathon.
+                </li>
+                <li>
+                  Gained experience in innovative thinking, idea development,
+                  teamwork, and problem-solving.
+                </li>
+              </ul>
+
+              <div className="cert-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm cert-view-button"
+                  disabled
+                  aria-describedby="cert-file-note"
+                  title="Certificate file will be linked once provided"
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  <span>View Certificate</span>
+                </button>
+                <span id="cert-file-note" className="cert-link-note">
+                  Available once you provide the certificate file.
+                </span>
+              </div>
             </div>
           </aside>
         </div>

@@ -1018,6 +1018,13 @@ main > .section:nth-of-type(odd) {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .skill-card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .skill-card-head {
@@ -1714,6 +1721,7 @@ main > .section:nth-of-type(odd) {
   .portrait-stage,
   .portrait-image,
   .project-card,
+  .skill-card,
   .btn {
     transition: none !important;
     animation: none !important;

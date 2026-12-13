@@ -1,18 +1,22 @@
 import {
+  BookOpen,
   Cpu,
   Database,
   Globe,
   Layers,
   Terminal,
+  Wrench,
 } from 'lucide-react'
 import { skillCategories } from '../data/portfolioData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const categoryIcons = {
-  Programming: Terminal,
+  'Programming Languages': Terminal,
   'Web Technologies': Globe,
   Database: Database,
   'Core Concepts': Layers,
+  Tools: Wrench,
+  'Currently Learning': BookOpen,
 }
 
 export default function Skills() {
@@ -57,7 +61,6 @@ export default function Skills() {
             )
           })}
         </div>
-
       </div>
     </section>
   )

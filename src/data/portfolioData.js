@@ -82,20 +82,28 @@ export const aboutHighlights = [
 
 export const skillCategories = [
   {
-    category: 'Programming',
+    category: 'Programming Languages',
     items: ['Java', 'Python', 'C'],
   },
   {
     category: 'Web Technologies',
-    items: ['HTML', 'CSS'],
+    items: ['HTML', 'CSS', 'JavaScript'],
   },
   {
     category: 'Database',
-    items: ['MySQL', 'DBMS'],
+    items: ['MySQL'],
   },
   {
     category: 'Core Concepts',
-    items: ['OOP fundamentals'],
+    items: ['Object-Oriented Programming (OOP)', 'Database Management Systems (DBMS)'],
+  },
+  {
+    category: 'Tools',
+    items: ['Visual Studio Code', 'Git', 'GitHub'],
+  },
+  {
+    category: 'Currently Learning',
+    items: ['React.js', 'Advanced JavaScript concepts'],
   },
 ]
 

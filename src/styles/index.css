@@ -1345,13 +1345,11 @@ main > .section:nth-of-type(odd) {
   color: var(--crimson);
 }
 
-.cert-details {
-  display: grid;
-  gap: 0.55rem;
+.cert-description {
   margin: 0.8rem 0 0;
-  padding-left: 1.15rem;
   color: var(--text-secondary);
   font-size: 0.9rem;
+  line-height: 1.65;
 }
 
 .cert-actions {
@@ -1360,17 +1358,6 @@ main > .section:nth-of-type(odd) {
   align-items: center;
   gap: 0.7rem;
   margin-top: 1rem;
-}
-
-.cert-view-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.62;
-  transform: none;
-}
-
-.cert-link-note {
-  color: var(--text-muted);
-  font-size: 0.78rem;
 }
 
 .cert-issuer {

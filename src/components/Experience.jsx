@@ -1,4 +1,5 @@
 import { Award, Code, ExternalLink } from 'lucide-react'
+import ideathonCertificate from '../../assets/ideathon-certificate.pdf.pdf'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function Experience() {
@@ -53,31 +54,23 @@ export default function Experience() {
                 <h4>Ideathon – Certificate of Participation</h4>
               </div>
 
-              <ul className="cert-details">
-                <li>
-                  Received a Certificate of Participation for participating in
-                  a college Ideathon.
-                </li>
-                <li>
-                  Gained experience in innovative thinking, idea development,
-                  teamwork, and problem-solving.
-                </li>
-              </ul>
+              <p className="cert-description">
+                Participated in a college Ideathon, gaining exposure to
+                innovative thinking, idea development, teamwork, and
+                problem-solving.
+              </p>
 
               <div className="cert-actions">
-                <button
-                  type="button"
+                <a
+                  href={ideathonCertificate}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn-secondary btn-sm cert-view-button"
-                  disabled
-                  aria-describedby="cert-file-note"
-                  title="Certificate file will be linked once provided"
+                  aria-label="View Ideathon certificate in a new tab"
                 >
                   <ExternalLink size={16} aria-hidden="true" />
                   <span>View Certificate</span>
-                </button>
-                <span id="cert-file-note" className="cert-link-note">
-                  Available once you provide the certificate file.
-                </span>
+                </a>
               </div>
             </div>
           </aside>

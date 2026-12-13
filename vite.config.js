@@ -1,11 +1,8 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
+// Relative base ensures compatibility across localhost and GitHub Pages subpaths
 export default defineConfig({
-  base: '/divyesh-portfolio/',
+  base: './',
   plugins: [react()],
-  server: {
-    host: true,
-    port: 5173
-  }
-});
+})

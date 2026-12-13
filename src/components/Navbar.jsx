@@ -1,91 +1,122 @@
-import { useEffect, useState } from 'react';
-import { NAV_LINKS } from '../data/portfolioData';
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { navLinks, personalInfo } from '../data/portfolioData'
+import ResumeButton from './ResumeButton'
 
-export default function Navbar() {
-  const [activeId, setActiveId] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+export default function Navbar({ onResumeClick }) {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((item) => item.id);
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    if (!sections.length) return;
+  useEffect(() => {
+    const sections = navLinks
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean)
+
+    if (sections.length === 0) return undefined
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
+            setActiveSection(entry.target.id)
           }
-        });
+        })
       },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0.05 }
-    );
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
+    )
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+    sections.forEach((sec) => observer.observe(sec))
+    return () => observer.disconnect()
+  }, [])
 
-  const handleLinkClick = (e, id) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveId(id);
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
     }
-  };
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="container navbar__inner">
-        <a
-          href="#home"
-          className="navbar__brand"
-          onClick={(e) => handleLinkClick(e, 'home')}
-        >
-          <span className="brand-bracket">D</span>
-          <span className="brand-text">A</span>
-          <span className="brand-slash">.</span>
-          <span className="brand-pulse" aria-hidden="true" />
+    <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="container navbar-inner">
+        <a href="#home" className="nav-brand" aria-label="Divyesh Angane Home">
+          <span className="nav-brand-badge">{personalInfo.monogram}</span>
+          <span>{personalInfo.displayName}</span>
         </a>
 
-        <button
-          type="button"
-          className={`navbar__toggle ${menuOpen ? 'is-open' : ''}`}
-          aria-label="Toggle navigation menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav className={`navbar__links ${menuOpen ? 'navbar__links--open' : ''}`} aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className={`navbar__link ${activeId === link.id ? 'navbar__link--active' : ''}`}
-              onClick={(e) => handleLinkClick(e, link.id)}
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Primary Navigation">
+          <ul className="nav-links">
+            {navLinks.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`nav-link ${
+                    activeSection === item.id ? 'is-active' : ''
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
+
+        <div className="nav-actions">
+          <ResumeButton
+            className="btn btn-primary btn-sm"
+            iconSize={16}
+            onMissingResume={onResumeClick}
+          />
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-navigation"
+        className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}
+      >
+        {navLinks.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={`mobile-nav-link ${
+              activeSection === item.id ? 'is-active' : ''
+            }`}
+            onClick={closeMenu}
+          >
+            {item.label}
+          </a>
+        ))}
+
+        <ResumeButton
+          className="btn btn-primary"
+          iconSize={17}
+          onActionComplete={closeMenu}
+          onMissingResume={onResumeClick}
+        />
       </div>
     </header>
-  );
+  )
 }

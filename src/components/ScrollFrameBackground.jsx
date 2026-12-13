@@ -1,169 +1,211 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'
+import { scrollFrames } from '../data/portfolioData'
 
-const FRAME_COUNT = 30;
+/**
+ * Draws an image onto a canvas using object-fit: cover proportions.
+ */
+function drawCoverImage(ctx, img, canvasWidth, canvasHeight) {
+  if (!img || !img.complete || img.naturalWidth === 0) return
 
-function getFrameUrl(index) {
-  const filename = `ezgif-frame-${String(index + 1).padStart(3, '0')}.jpg`;
-  return `${import.meta.env.BASE_URL}frames/${filename}`;
+  const imgRatio = img.naturalWidth / img.naturalHeight
+  const canvasRatio = canvasWidth / canvasHeight
+
+  let drawWidth
+  let drawHeight
+  let offsetX
+  let offsetY
+
+  if (canvasRatio > imgRatio) {
+    drawWidth = canvasWidth
+    drawHeight = canvasWidth / imgRatio
+    offsetX = 0
+    offsetY = (canvasHeight - drawHeight) * 0.5
+  } else {
+    drawHeight = canvasHeight
+    drawWidth = canvasHeight * imgRatio
+    offsetX = (canvasWidth - drawWidth) * 0.5
+    offsetY = 0
+  }
+
+  ctx.clearRect(0, 0, canvasWidth, canvasHeight)
+  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
 }
 
-function getScrollFrameIndex() {
-  const maxScroll = Math.max(
-    document.documentElement.scrollHeight - window.innerHeight,
-    1
-  );
-  const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-  return Math.round(progress * (FRAME_COUNT - 1));
-}
-
+/**
+ * Preloads all 30 frames from frames/ and renders a smooth scroll-controlled
+ * frame-by-frame sequence on a responsive canvas using requestAnimationFrame.
+ */
 export default function ScrollFrameBackground() {
-  const canvasRef = useRef(null);
-  const [isReady, setIsReady] = useState(false);
+  const canvasRef = useRef(null)
+  const [displayFrame, setDisplayFrame] = useState(1)
+  const [showHud, setShowHud] = useState(false)
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d', {
-      alpha: false,
-      desynchronized: true
-    });
+    const canvas = canvasRef.current
+    if (!canvas || scrollFrames.length === 0) return undefined
 
-    if (!canvas || !context) {
-      console.error('Unable to initialize the scroll-frame background canvas.');
-      return undefined;
-    }
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return undefined
 
-    const images = Array.from({ length: FRAME_COUNT }, () => new Image());
-    const reducedMotion = window.matchMedia(
+    const totalFrames = scrollFrames.length
+    const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
-    ).matches;
-    let requestedFrame = 0;
-    let renderedFrame = -1;
-    let renderRequest = 0;
-    let loadedCount = 0;
-    let failedFrames = [];
-    let disposed = false;
+    ).matches
 
-    const findLoadedFrame = () => {
-      const requestedImage = images[requestedFrame];
-      if (requestedImage.complete && requestedImage.naturalWidth > 0) {
-        return { image: requestedImage, index: requestedFrame };
+    // Preload every frame so scroll scrubbing does not wait on network requests.
+    const preloadedImages = new Array(totalFrames)
+    let isDisposed = false
+    let lastDrawnIndex = -1
+
+    const syncCanvasSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const width = window.innerWidth
+      const height = window.innerHeight
+      canvas.width = Math.floor(width * dpr)
+      canvas.height = Math.floor(height * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      lastDrawnIndex = -1
+      const firstImg = preloadedImages[0]
+      if (
+        prefersReducedMotion &&
+        firstImg &&
+        firstImg.complete &&
+        firstImg.naturalWidth > 0
+      ) {
+        drawCoverImage(ctx, firstImg, width, height)
+        lastDrawnIndex = 0
       }
-
-      for (let distance = 1; distance < FRAME_COUNT; distance++) {
-        const beforeIndex = requestedFrame - distance;
-        const afterIndex = requestedFrame + distance;
-        const beforeImage = images[beforeIndex];
-        const afterImage = images[afterIndex];
-
-        if (beforeImage?.complete && beforeImage.naturalWidth > 0) {
-          return { image: beforeImage, index: beforeIndex };
-        }
-        if (afterImage?.complete && afterImage.naturalWidth > 0) {
-          return { image: afterImage, index: afterIndex };
-        }
-      }
-
-      return null;
-    };
-
-    const drawFrame = () => {
-      renderRequest = 0;
-      const frame = findLoadedFrame();
-      if (!frame || frame.index === renderedFrame) return;
-
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const scale = Math.max(
-        width / frame.image.naturalWidth,
-        height / frame.image.naturalHeight
-      );
-      const drawWidth = frame.image.naturalWidth * scale;
-      const drawHeight = frame.image.naturalHeight * scale;
-
-      context.clearRect(0, 0, width, height);
-      context.drawImage(
-        frame.image,
-        (width - drawWidth) / 2,
-        (height - drawHeight) / 2,
-        drawWidth,
-        drawHeight
-      );
-      renderedFrame = frame.index;
-      setIsReady(true);
-    };
-
-    const scheduleDraw = () => {
-      if (!renderRequest && !disposed) {
-        renderRequest = window.requestAnimationFrame(drawFrame);
-      }
-    };
-
-    const resizeCanvas = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      renderedFrame = -1;
-      scheduleDraw();
-    };
-
-    const handleScroll = () => {
-      if (!reducedMotion) {
-        requestedFrame = getScrollFrameIndex();
-        scheduleDraw();
-      }
-    };
-
-    const handleImageLoad = () => {
-      loadedCount += 1;
-      scheduleDraw();
-      if (loadedCount + failedFrames.length === FRAME_COUNT && failedFrames.length) {
-        console.error('Unable to load scroll-background frames:', failedFrames);
-      }
-    };
-
-    const handleImageError = (event) => {
-      failedFrames.push(event.currentTarget.src);
-      if (loadedCount + failedFrames.length === FRAME_COUNT) {
-        console.error('Unable to load scroll-background frames:', failedFrames);
-      }
-    };
-
-    resizeCanvas();
-    if (!reducedMotion) {
-      requestedFrame = getScrollFrameIndex();
-      window.addEventListener('scroll', handleScroll, { passive: true });
     }
-    window.addEventListener('resize', resizeCanvas, { passive: true });
 
-    images.forEach((image, index) => {
-      image.decoding = 'async';
-      image.onload = handleImageLoad;
-      image.onerror = handleImageError;
-      image.src = getFrameUrl(index);
-    });
+    syncCanvasSize()
+
+    let targetFrameFloat = 0
+    let currentFrameFloat = 0
+
+    const updateScrollTarget = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight
+      const progress =
+        maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0
+      targetFrameFloat = progress * (totalFrames - 1)
+      setShowHud(window.scrollY > window.innerHeight * 0.45)
+    }
+
+    scrollFrames.forEach((src, index) => {
+      const img = new Image()
+      img.decoding = 'async'
+      img.onload = () => {
+        if (isDisposed) return
+        if (prefersReducedMotion && index === 0 && lastDrawnIndex === -1) {
+          drawCoverImage(ctx, img, window.innerWidth, window.innerHeight)
+          lastDrawnIndex = 0
+        }
+      }
+      img.onerror = () => {
+        if (!isDisposed) {
+          console.error(`Unable to load scroll animation frame: ${src}`)
+        }
+      }
+      img.src = src
+      preloadedImages[index] = img
+    })
+
+    updateScrollTarget()
+
+    let rafId = 0
+
+    const renderLoop = () => {
+      if (isDisposed) return
+
+      if (prefersReducedMotion) {
+        const firstImg = preloadedImages[0]
+        if (firstImg && firstImg.complete && firstImg.naturalWidth > 0) {
+          if (lastDrawnIndex !== 0) {
+            drawCoverImage(ctx, firstImg, window.innerWidth, window.innerHeight)
+            lastDrawnIndex = 0
+          }
+          return
+        }
+        rafId = window.requestAnimationFrame(renderLoop)
+        return
+      }
+
+      currentFrameFloat += (targetFrameFloat - currentFrameFloat) * 0.16
+      const nextIndex = Math.min(
+        totalFrames - 1,
+        Math.max(0, Math.round(currentFrameFloat))
+      )
+
+      if (nextIndex !== lastDrawnIndex) {
+        let frameIndex = -1
+        let nearestDistance = Infinity
+
+        preloadedImages.forEach((candidate, index) => {
+          if (!candidate || !candidate.complete || candidate.naturalWidth === 0) {
+            return
+          }
+
+          const distance = Math.abs(index - nextIndex)
+          if (distance < nearestDistance) {
+            frameIndex = index
+            nearestDistance = distance
+          }
+        })
+
+        if (frameIndex !== -1 && frameIndex !== lastDrawnIndex) {
+          drawCoverImage(
+            ctx,
+            preloadedImages[frameIndex],
+            window.innerWidth,
+            window.innerHeight
+          )
+          lastDrawnIndex = frameIndex
+          setDisplayFrame((prev) =>
+            prev === frameIndex + 1 ? prev : frameIndex + 1
+          )
+        }
+      }
+
+      rafId = window.requestAnimationFrame(renderLoop)
+    }
+
+    rafId = window.requestAnimationFrame(renderLoop)
+
+    window.addEventListener('scroll', updateScrollTarget, { passive: true })
+    window.addEventListener('resize', syncCanvasSize)
 
     return () => {
-      disposed = true;
-      window.cancelAnimationFrame(renderRequest);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', resizeCanvas);
-      images.forEach((image) => {
-        image.onload = null;
-        image.onerror = null;
-      });
-    };
-  }, []);
+      isDisposed = true
+      window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', updateScrollTarget)
+      window.removeEventListener('resize', syncCanvasSize)
+    }
+  }, [])
+
+  const formattedFrame = String(displayFrame).padStart(2, '0')
+  const formattedTotal = String(scrollFrames.length).padStart(2, '0')
 
   return (
-    <div
-      className={`scroll-frame-background${isReady ? ' scroll-frame-background--ready' : ''}`}
-      aria-hidden="true"
-    >
-      <canvas ref={canvasRef} className="scroll-frame-background__canvas" />
-    </div>
-  );
+    <>
+      <div
+        className="scroll-frames-layer"
+        data-current-frame={displayFrame}
+        data-total-frames={scrollFrames.length}
+        aria-hidden="true"
+      >
+        <canvas ref={canvasRef} className="scroll-frames-canvas" />
+        <div className="scroll-frames-scrim" />
+      </div>
+
+      <div
+        className={`frame-hud ${showHud ? 'is-visible' : ''}`}
+        aria-hidden="true"
+      >
+        <span className="frame-hud-dot" />
+        <span>
+          FRAME {formattedFrame} / {formattedTotal}
+        </span>
+      </div>
+    </>
+  )
 }

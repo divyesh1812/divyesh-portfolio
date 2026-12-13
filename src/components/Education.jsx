@@ -1,83 +1,41 @@
-import { EDUCATION } from '../data/portfolioData';
-import { useReveal } from '../hooks/useReveal';
-import TiltCard from './TiltCard';
+import { GraduationCap } from 'lucide-react'
+import { education } from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function Education() {
-  const [ref, visible] = useReveal();
-
-  const semesters = [
-    ['Semester 1', '6.50 SGPA'],
-    ['Semester 2', '7.55 SGPA'],
-    ['Semester 3', '7.95 SGPA']
-  ];
+  const [sectionRef, isVisible] = useScrollReveal()
 
   return (
-    <section id="education" className="section">
-      <div ref={ref} className={`container reveal ${visible ? 'reveal--visible' : ''}`}>
+    <section
+      id="education"
+      ref={sectionRef}
+      className={`section reveal ${isVisible ? 'reveal--visible' : ''}`}
+    >
+      <div className="container">
         <div className="section-header">
-          <span className="section-tag">04 // ACADEMIC PATH</span>
-          <h2 className="section-title">
-            <span className="text-red">Education</span>
-          </h2>
-          <p className="section-subtitle">
-            Building strong computer science and engineering fundamentals.
-          </p>
+          <span className="section-kicker">04 · Education</span>
+          <h2 className="section-title">Academic Background</h2>
         </div>
 
-        <div className="education__timeline">
-          {EDUCATION.map((edu, index) => (
-            <TiltCard key={`${edu.degree}-${index}`} className="education-card glass-panel" maxTilt={5}>
-              <div className="education-card__marker" aria-hidden="true">
-                <span className="marker-node" />
-              </div>
-
-              <div className="education-card__content">
-                <div className="education-card__top">
-                  <span className="edu-status">{edu.status}</span>
-                  <span className="edu-period">{edu.period}</span>
-                </div>
-
-                <h3 className="edu-degree">{edu.degree}</h3>
-                <p className="edu-institution">{edu.institution}</p>
-                <p className="edu-desc">{edu.description}</p>
-              </div>
-            </TiltCard>
-          ))}
-        </div>
-
-        <h3 className="subsection-title">Semester-wise Academic Performance</h3>
-        <div className="semester-progress" aria-label="Semester SGPA progression">
-          {semesters.map(([semester, sgpa]) => (
-            <div className="semester-card glass-panel" key={semester}>
-              <span>{semester}</span>
-              <strong>{sgpa}</strong>
+        <article className="glass-card timeline-card">
+          <div className="edu-main">
+            <div className="edu-icon" aria-hidden="true">
+              <GraduationCap size={26} />
             </div>
-          ))}
-        </div>
+            <div>
+              <h3>{education.degree}</h3>
+              <p className="edu-institute">{education.institute}</p>
+            </div>
+          </div>
 
-        <h3 className="subsection-title">Experience &amp; Activities</h3>
-        <div className="activity-grid">
-          <div className="activity-card glass-panel">
-            <strong>Fresher</strong>
-            <p>No prior formal work experience or previous internship experience.</p>
+          <div className="edu-badges">
+            <span className="edu-pill">{education.period}</span>
+            <span className="edu-pill edu-pill--accent">
+              {education.expectedGraduation}
+            </span>
           </div>
-          <div className="activity-card glass-panel">
-            <strong>College Ideathon</strong>
-            <p>Participated with RakshaNet - an AI-powered scam and phishing detector for Hinglish-speaking users.</p>
-          </div>
-          <div className="activity-card glass-panel">
-            <strong>Certification</strong>
-            <p>Ideathon Participation Certificate.</p>
-          </div>
-        </div>
-
-        <h3 className="subsection-title">Languages</h3>
-        <div className="language-tags">
-          {['English', 'Marathi', 'Hindi'].map((language) => (
-            <span className="tech-tag" key={language}>{language}</span>
-          ))}
-        </div>
+        </article>
       </div>
     </section>
-  );
+  )
 }

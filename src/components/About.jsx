@@ -1,92 +1,65 @@
-import Interactive3DCore from './Interactive3DCore';
-import { PROFILE_INFO } from '../data/portfolioData';
-import { useReveal } from '../hooks/useReveal';
+import { Code2, Compass, Database, Globe, Lightbulb } from 'lucide-react'
+import {
+  aboutHighlights,
+  personalInfo,
+} from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+
+const highlightIcons = [Code2, Lightbulb, Database, Compass]
 
 export default function About() {
-  const [ref, visible] = useReveal();
+  const [sectionRef, isVisible] = useScrollReveal()
 
   return (
-    <section id="about" className="section">
-      <div ref={ref} className={`container reveal ${visible ? 'reveal--visible' : ''}`}>
+    <section
+      id="about"
+      ref={sectionRef}
+      className={`section reveal ${isVisible ? 'reveal--visible' : ''}`}
+    >
+      <div className="container">
         <div className="section-header">
-          <span className="section-tag">01 // ABOUT ME</span>
-          <h2 className="section-title">About <span className="text-red">Me</span></h2>
+          <span className="section-kicker">01 · About Me</span>
+          <h2 className="section-title">
+            Engineering Mindset, Grounded in Practical Code
+          </h2>
+          <p className="section-subtitle">
+            Computer Engineering undergraduate focused on building reliable
+            software, learning core fundamentals deeply, and solving problems
+            with clarity.
+          </p>
         </div>
 
-        <div className="about__grid">
-          {/* Interactive 3D Core Card */}
-          <div className="about__3d-panel glass-panel">
-            <div className="panel-hud-top">
-              <span className="hud-label">INTERACTIVE_3D_CORE</span>
-              <span className="hud-hint">DRAG TO ROTATE</span>
-            </div>
-            <Interactive3DCore />
-            <div className="about__terminal-bar">
-              <span className="terminal-prompt">$ status:</span>
-              <span className="terminal-value">Computer Engineering Student</span>
+        <div className="about-grid">
+          <div className="glass-card about-statement-card">
+            <blockquote className="about-quote">
+              “{personalInfo.intro}”
+            </blockquote>
+
+            <div className="about-focus">
+              <h3 className="detail-block-label">Current focus</h3>
+              <p>
+                Building a strong foundation in programming, databases, and
+                software development through coursework and project work.
+              </p>
             </div>
           </div>
 
-          {/* Authentic Bio & Focus Areas */}
-          <div className="about__content">
-            <div className="about__bio glass-panel">
-              {PROFILE_INFO.aboutParagraphs.map((para, idx) => (
-                <p key={idx} className="about__text">
-                  {para}
-                </p>
-              ))}
-
-              <div className="about__details">
-                {[
-                  ['Name', 'Divyesh Angane'],
-                  ['Education', 'B.E. Computer Engineering'],
-                  ['College', 'Xavier Institute of Engineering'],
-                  ['Location', 'Mumbai, India'],
-                  ['Experience', 'Fresher'],
-                  ['Career Goal', 'Internship Opportunity']
-                ].map(([label, value]) => (
-                  <div className="about-detail" key={label}>
-                    <span>{label}</span>
-                    <strong>{value}</strong>
+          <div className="about-highlights-grid">
+            {aboutHighlights.map((item, idx) => {
+              const Icon = highlightIcons[idx] || Code2
+              return (
+                <article key={item.title} className="glass-card highlight-card">
+                  <div className="highlight-icon" aria-hidden="true">
+                    <Icon size={20} />
                   </div>
-                ))}
-              </div>
-
-              <div className="about__interests">
-                <h3 className="about__subhead">Core Interests</h3>
-                <div className="interest-grid">
-                  <div className="interest-card">
-                    <div className="interest-icon" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4>Software Development</h4>
-                      <p>Writing structured, maintainable logic in C, Python, and Java.</p>
-                    </div>
-                  </div>
-
-                  <div className="interest-card">
-                    <div className="interest-icon" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                        <rect x="2" y="3" width="20" height="14" rx="2" />
-                        <line x1="8" y1="21" x2="16" y2="21" />
-                        <line x1="12" y1="17" x2="12" y2="21" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4>Web Development</h4>
-                      <p>Crafting responsive, futuristic interfaces backed by DBMS architecture.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>
     </section>
-  );
+  )
 }

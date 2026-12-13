@@ -4,17 +4,17 @@
   --burgundy: #5b1428;
   --crimson: #c43b59;
   --crimson-hover: #d84b6a;
-  --bg-glass: rgba(28, 11, 18, 0.76);
+  --bg-glass: rgba(28, 11, 18, 0.72);
   --bg-glass-strong: rgba(28, 11, 18, 0.92);
   --crimson-soft: rgba(196, 59, 89, 0.16);
   --crimson-glow: rgba(196, 59, 89, 0.36);
   --text-primary: #ffffff;
-  --text-secondary: #c4b8be;
+  --text-secondary: #c5b5bb;
   --text-muted: #8f8087;
-  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.11);
   --border-crimson: rgba(196, 59, 89, 0.45);
   --border-burgundy: rgba(91, 20, 40, 0.85);
-  --shadow-card: 0 24px 60px rgba(8, 2, 5, 0.65);
+  --shadow-card: 0 22px 54px rgba(8, 2, 5, 0.52);
   --shadow-crimson: 0 18px 48px rgba(196, 59, 89, 0.24);
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -34,7 +34,11 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
+  background:
+    radial-gradient(ellipse at 12% 9%, rgba(91, 20, 40, 0.3), transparent 38%),
+    radial-gradient(ellipse at 88% 40%, rgba(91, 20, 40, 0.18), transparent 42%),
+    linear-gradient(155deg, #10070b 0%, #1c0b12 48%, #10070b 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
 }
 
@@ -42,7 +46,7 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
+  background: transparent;
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: hidden;
@@ -78,24 +82,24 @@ button {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .scroll-frames-canvas {
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.42;
-  filter: saturate(0.95) contrast(1.06);
+  opacity: 0.5;
+  filter: saturate(1.04) contrast(1.06);
 }
 
 .scroll-frames-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 80% 25%, rgba(91, 20, 40, 0.38), transparent 52%),
-    radial-gradient(circle at 18% 76%, rgba(196, 59, 89, 0.14), transparent 48%),
-    linear-gradient(180deg, rgba(16, 7, 11, 0.72) 0%, rgba(16, 7, 11, 0.84) 100%);
+    radial-gradient(ellipse at 82% 18%, rgba(91, 20, 40, 0.32), transparent 48%),
+    radial-gradient(ellipse at 14% 78%, rgba(196, 59, 89, 0.16), transparent 44%),
+    linear-gradient(180deg, rgba(16, 7, 11, 0.48) 0%, rgba(16, 7, 11, 0.66) 100%);
 }
 
 .three-bg-canvas {
@@ -161,6 +165,12 @@ button {
   padding: clamp(4.5rem, 8vw, 7rem) 0;
 }
 
+main > .section:nth-of-type(odd) {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(91, 20, 40, 0.14), transparent 50%),
+    linear-gradient(110deg, rgba(28, 11, 18, 0.3), rgba(16, 7, 11, 0.2));
+}
+
 .section-header {
   max-width: 720px;
   margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
@@ -203,7 +213,9 @@ button {
 
 /* ---------- Glass Surface & Buttons ---------- */
 .glass-card {
-  background: var(--bg-glass);
+  background:
+    linear-gradient(145deg, rgba(91, 20, 40, 0.14), transparent 58%),
+    var(--bg-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
@@ -217,6 +229,9 @@ button {
 
 .glass-card:hover {
   border-color: var(--border-crimson);
+  box-shadow:
+    0 26px 56px rgba(8, 2, 5, 0.56),
+    0 0 22px rgba(196, 59, 89, 0.08);
 }
 
 .btn {
@@ -251,12 +266,12 @@ button {
   background: linear-gradient(135deg, var(--crimson), var(--burgundy));
   color: var(--text-primary);
   border-color: rgba(196, 59, 89, 0.55);
-  box-shadow: 0 10px 28px rgba(196, 59, 89, 0.32);
+  box-shadow: 0 10px 26px rgba(196, 59, 89, 0.25);
 }
 
 .btn-primary:hover {
   background: linear-gradient(135deg, var(--crimson-hover), #6e1a32);
-  box-shadow: 0 14px 36px rgba(196, 59, 89, 0.45);
+  box-shadow: 0 14px 34px rgba(196, 59, 89, 0.36);
 }
 
 .btn-secondary {
@@ -569,30 +584,30 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: 0.62;
-  filter: saturate(1.06) contrast(1.05);
+  opacity: 0.68;
+  filter: saturate(1.08) contrast(1.05);
 }
 
 .hero-video-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 75% 42%, rgba(196, 59, 89, 0.24), transparent 46%),
-    radial-gradient(circle at 18% 72%, rgba(91, 20, 40, 0.55), transparent 52%),
+    radial-gradient(circle at 76% 38%, rgba(196, 59, 89, 0.2), transparent 46%),
+    radial-gradient(circle at 18% 72%, rgba(91, 20, 40, 0.48), transparent 52%),
     linear-gradient(
       95deg,
-      rgba(16, 7, 11, 0.94) 0%,
-      rgba(16, 7, 11, 0.78) 46%,
-      rgba(28, 11, 18, 0.58) 100%
+      rgba(16, 7, 11, 0.88) 0%,
+      rgba(16, 7, 11, 0.68) 46%,
+      rgba(28, 11, 18, 0.38) 100%
     ),
-    linear-gradient(180deg, rgba(16, 7, 11, 0.45) 0%, rgba(16, 7, 11, 0.92) 100%);
+    linear-gradient(180deg, rgba(16, 7, 11, 0.28) 0%, rgba(16, 7, 11, 0.78) 100%);
 }
 
 .hero-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: clamp(2.5rem, 5vw, 4.5rem);
 }
@@ -749,7 +764,7 @@ button {
   --px: 0px;
   --py: 0px;
   position: relative;
-  width: min(100%, 410px);
+  width: min(100%, 430px);
   aspect-ratio: 4 / 5;
   transform-style: preserve-3d;
   transform: rotateX(var(--rx)) rotateY(var(--ry));
@@ -761,9 +776,9 @@ button {
   inset: -10%;
   border-radius: 36px;
   background:
-    radial-gradient(circle at 75% 22%, rgba(196, 59, 89, 0.48), transparent 52%),
-    radial-gradient(circle at 20% 82%, rgba(91, 20, 40, 0.52), transparent 54%);
-  filter: blur(36px);
+    radial-gradient(circle at 75% 22%, rgba(196, 59, 89, 0.38), transparent 52%),
+    radial-gradient(circle at 20% 82%, rgba(91, 20, 40, 0.46), transparent 54%);
+  filter: blur(40px);
   transform: translateZ(-50px);
   pointer-events: none;
 }
@@ -772,7 +787,7 @@ button {
   position: absolute;
   inset: -14px;
   border-radius: 32px;
-  border: 1px solid rgba(196, 59, 89, 0.34);
+  border: 1px solid rgba(196, 59, 89, 0.4);
   transform: translateZ(-22px) translate(calc(var(--px) * -0.4), calc(var(--py) * -0.4));
   pointer-events: none;
 }
@@ -784,11 +799,12 @@ button {
   border-radius: 26px;
   overflow: hidden;
   background: var(--bg-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
-    0 32px 72px rgba(8, 2, 5, 0.8),
-    0 0 0 1px rgba(196, 59, 89, 0.3),
-    inset 0 0 32px rgba(196, 59, 89, 0.16);
+    0 30px 66px rgba(8, 2, 5, 0.7),
+    0 0 0 1px rgba(196, 59, 89, 0.4),
+    0 0 26px rgba(196, 59, 89, 0.12),
+    inset 0 0 24px rgba(196, 59, 89, 0.1);
   transform: translateZ(14px);
 }
 
@@ -800,8 +816,8 @@ button {
   pointer-events: none;
   border-radius: inherit;
   box-shadow:
-    inset -2px 2px 26px rgba(196, 59, 89, 0.46),
-    inset 2px -2px 24px rgba(91, 20, 40, 0.38);
+    inset -2px 2px 22px rgba(196, 59, 89, 0.34),
+    inset 2px -2px 20px rgba(91, 20, 40, 0.3);
 }
 
 .portrait-frame::after {
@@ -812,8 +828,8 @@ button {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(16, 7, 11, 0) 62%,
-    rgba(16, 7, 11, 0.7) 100%
+    rgba(16, 7, 11, 0) 70%,
+    rgba(16, 7, 11, 0.5) 100%
   );
 }
 
@@ -1076,8 +1092,8 @@ button {
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 28px 65px rgba(8, 2, 5, 0.72), 0 0 34px rgba(196, 59, 89, 0.18);
+  transform: translateY(-4px);
+  box-shadow: 0 26px 58px rgba(8, 2, 5, 0.62), 0 0 26px rgba(196, 59, 89, 0.12);
 }
 
 .project-thumb {
@@ -1676,8 +1692,11 @@ button {
   }
 
   .portrait-depth-badge {
-    right: 0.75rem;
-    top: 0.75rem;
+    top: -1.4rem;
+    right: 0.5rem;
+    max-width: 155px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.64rem;
   }
 
   .frame-hud {
